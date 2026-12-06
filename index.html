@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tarzán inicio</title>
+  <style>
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .muneco {
+      position: absolute;
+      top: 50%;
+      left: -64px;
+      width: 64px;
+      height: 64px;
+      background-image: url("muñe.png");
+      background-repeat: no-repeat;
+      animation:
+        mover-muneco 8s linear forwards,
+        andar-inicio 0.4s steps(4) 0s 6,
+        saludar-centro 3.2s steps(10) 2.4s 1,
+        andar-fin 0.4s steps(4) 5.6s 6;
+    }
+    @keyframes mover-muneco {
+      0% {
+        left: -64px;
+        transform: translateY(-50%);
+      }
+      30% {
+        left: calc(50% - 32px);
+        transform: translateY(-50%);
+      }
+      70% {
+        left: calc(50% - 32px);
+        transform: translateY(-50%);
+      }
+      100% {
+        left: calc(100vw + 64px);
+        transform: translateY(-50%);
+      }
+    }
+    @keyframes andar-inicio {
+      from { background-position: 0 0; }
+      to { background-position: -256px 0; }
+    }
+    @keyframes saludar-centro {
+      from { background-position: -256px 0; }
+      to { background-position: -896px 0; }
+    }
+    @keyframes andar-fin {
+      from { background-position: -896px 0; }
+      to { background-position: -1152px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="muneco"></div>
+</body>
+</html>
